@@ -36,6 +36,21 @@ SELECT STRFTIME('%m', order_date) AS month, COUNT(*) AS delivered,
        ROUND(100.0 * AVG(has_complaint), 1) AS complaint_pct
 FROM delivered GROUP BY month ORDER BY month;
 
+-- name: by_month_courier
+SELECT STRFTIME('%m', order_date) AS month, courier, COUNT(*) AS delivered,
+       ROUND(100.0 * AVG(is_late), 1) AS late_pct
+FROM delivered GROUP BY month, courier ORDER BY courier, month;
+
+-- name: by_segment
+SELECT d.segment, COUNT(*) AS delivered, ROUND(100.0 * AVG(is_late), 1) AS late_pct,
+       ROUND(100.0 * (SUM(score >= 9) - SUM(score <= 6)) / COUNT(score), 1) AS nps
+FROM delivered d LEFT JOIN nps USING (order_id) GROUP BY d.segment;
+
+-- name: complaint_reasons
+SELECT reason, COUNT(*) AS complaints,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS share_pct
+FROM complaints GROUP BY reason ORDER BY complaints DESC;
+
 -- name: complaints_by_late
 SELECT is_late, COUNT(*) AS delivered, SUM(has_complaint) AS complaints,
        ROUND(100.0 * AVG(has_complaint), 1) AS complaint_pct
