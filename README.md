@@ -6,7 +6,7 @@
 
 **Outcome in one line:** One courier delivered **42.4% of its orders late, against 23.9% for the other two**. Bringing it in line with the others would cut late deliveries by about **20%**, the largest single fix found.
 
-📄 **[Full deck (PDF, 8 slides)](./Festive_Delivery_Deck.pdf)** · 🧮 **[SQL queries](./queries.sql)** · 🐍 **[Python analysis](./analyze.py)**
+📄 **[Full deck (PDF, 8 slides)](./Festive_Delivery_Deck.pdf)** · 🧮 **[SQL queries](./queries.sql)** · 🐍 **[Python analysis](./analyze.py)** · 📁 **[Original case study deck](./original-case-study/README.md)**
 
 ![Cover](assets/slides/slide-01.jpg)
 
